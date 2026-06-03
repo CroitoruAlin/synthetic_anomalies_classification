@@ -1,0 +1,23 @@
+dataset:
+    name: acroitoru/bbmad_restructured
+    preprocess_anomaly: true
+    subset: BraTS
+model:
+    img_size: 224
+tasks:
+    anomaly_detection_generated:
+        decoder:
+            hidden_dim: 256
+            img_size: 224
+            num_classes: 64
+        experts:
+            - 4
+            - 5
+        loss:
+            gt_var: anomaly_detection_gt
+            name: anomaly_detection_ce
+        loss_weight: 0.05
+        start_epoch: 50
+        synthetic_anomalies_ds_1: acroitoru/medical_anomalies_qwen
+        synthetic_anomalies_ds_2: acroitoru/medical_anomalies_0-3,acroitoru/medical_anomalies_4-7,acroitoru/medical_anomalies_8
+        
